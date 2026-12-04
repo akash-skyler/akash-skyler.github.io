@@ -1,0 +1,67 @@
+{
+  "source": "Akash_Mahendrakar_Resume_ATS.pdf",
+  "page_count": 2,
+  "chunk_count": 12,
+  "chunks": [
+    {
+      "id": "chunk-1",
+      "section": "General",
+      "text": "Akash Mahendrakar Python Backend Developer | FastAPI · REST APIs · Redis · GenAI · RAG · MCP Bengaluru, India (Open to UAE Relocation) | +91 88672 16533 | akash.mahe21@gmail.com | linkedin.com/in/akashmahe"
+    },
+    {
+      "id": "chunk-2",
+      "section": "Professional Summary",
+      "text": "Python Backend Developer with nearly 2 years of professional experience at Tata Consultancy Services, building enterprise FastAPI REST APIs (100+ endpoints) and AI-integrated backend systems for GE Healthcare. Designed a Redis-based job queue processing millions of production records with parallel workers, per-job failure isolation and full lifecycle tracking. Built a RAG-based Generative AI chatbot, implemented Model Context Protocol (MCP) integrations in VS Code and Kiro, and delivers faster with AI-assisted development (GitHub Copilot, Kiro, Claude) backed by code review and testing. Star of the Month Award recipient with direct client appreciation. Targeting Python Backend and AI Engineer roles in Dubai and the UAE."
+    },
+    {
+      "id": "chunk-3",
+      "section": "Technical Skills",
+      "text": "Languages: Python, SQL, Bash / Shell Backend & APIs: FastAPI, Pydantic, REST API Design, RESTful APIs, Swagger / OpenAPI, Postman, Microservices, Background Job Processing Databases: PostgreSQL, SQL Server (pymssql), SQLite, Bulk Data Ingestion, Data Migration Caching & Queues: Redis, Redis Job Queue, Parallel Job Execution, Failure Isolation, Job Scheduling, Linux Cron Jobs AI & GenAI: Generative AI, RAG (Retrieval-Augmented Generation), Prompt Engineering, LLM API Integration, Model Context Protocol (MCP), AI Workflow Automation, AI-Assisted Development, NLP and ML Fundamentals AI Developer Tools: GitHub Copilot, Kiro, Claude, VS Code Data Processing: Pandas, NumPy, ETL Pipelines, Data Validation, Data Transformation"
+    },
+    {
+      "id": "chunk-4",
+      "section": "Technical Skills",
+      "text": "Cloud & DevOps: AWS (EC2, S3, VPC), Docker, Linux, Git, GitLab, SDLC Concepts: OOP, Data Structures and Algorithms, System Design, Scalable Backend Systems"
+    },
+    {
+      "id": "chunk-5",
+      "section": "Professional Experience",
+      "text": "Tata Consultancy Services (TCS) Dec 2024 – Present Python Developer Client: GE Healthcare – Enterprise Healthcare Data Platform Designed, built and documented 100+ REST API endpoints using Python and FastAPI for enterprise healthcare applications; validated with Postman and Swagger / OpenAPI, reducing API response latency by 30%. Architected a Redis-based job queue for production-scale data ingestion and extraction, processing millions of project and item records with configurable parallel job limits, per-job failure isolation (a failed job never blocks the queue), job lifecycle tracking (Scheduled → Processing → Executed) and automatic cleanup"
+    },
+    {
+      "id": "chunk-6",
+      "section": "Professional Experience",
+      "text": "of executed jobs after a set time. Configured and managed Linux server cron jobs to schedule recurring automation and queue-driven workflows in production. Built ETL and data migration pipelines with Pandas, automating validation and reducing manual processing time by 70%; improved data transformation efficiency by 25%. Performed production data retrieval and bulk ingestion using SQL and pymssql (SQL Server) across backend services. Developed a RAG-based Generative AI chatbot backend using FastAPI, applying prompt engineering to deliver contextual responses for enterprise information retrieval. Implemented Model Context Protocol (MCP) integrations with VS Code and Kiro, giving AI coding assistants"
+    },
+    {
+      "id": "chunk-7",
+      "section": "Professional Experience",
+      "text": "structured project context and tool access for AI-assisted backend development. Established an AI-assisted development workflow with GitHub Copilot, Kiro and Claude: AI-generated code is reviewed and tested before release, cutting delivery time while keeping builds stable and safe. Contributed to Python-based microservices and collaborated on Docker-based deployments within enterprise team environments."
+    },
+    {
+      "id": "chunk-8",
+      "section": "Professional Experience",
+      "text": "Client: Vodafone – Python Automation and Cloud Operations Developed 100+ Python automation scripts that streamlined repetitive manual workflows, achieving a 60% reduction in manual effort. Executed automated Python workflows in AWS cloud environments for application validation and process execution. Managed source code with Git / GitLab: branch management, code reviews and SDLC practices from requirements to deployment."
+    },
+    {
+      "id": "chunk-9",
+      "section": "Awards And Recognition",
+      "text": "Star of the Month Award recipient at TCS for delivery performance. Received client appreciation from GE Healthcare for identifying and automating manual workflows with AI."
+    },
+    {
+      "id": "chunk-10",
+      "section": "Projects",
+      "text": "AI Scanner | Personal Project – AI-Assisted Development · GitHub Copilot · Kiro · Claude Designed and built the complete application end-to-end using AI-assisted development with GitHub Copilot, Kiro and Claude. Face Recognition Attendance System | Personal Project – Python · OpenCV · FastAPI Built a computer-vision attendance system in Python and OpenCV for automated face detection and recognition, with a FastAPI backend for request handling."
+    },
+    {
+      "id": "chunk-11",
+      "section": "Certifications",
+      "text": "Gemini Certified Student (K12) – Google for Education | Issued Sep 2026, valid through Sep 2029 | Credential ID: 481368918"
+    },
+    {
+      "id": "chunk-12",
+      "section": "Education",
+      "text": "Master of Computer Applications (MCA) – Karnataka State Open University (KSOU), Mysore Pursuing Bachelor of Computer Applications (BCA) – Karnataka University, Dharwad 86.2%"
+    }
+  ]
+}

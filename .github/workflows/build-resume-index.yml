@@ -1,0 +1,47 @@
+
+name: Build Resume Search Index
+
+on:
+  push:
+    branches:
+      - main
+    paths:
+      - "public/resume/**"
+      - "scripts/build_resume_index.py"
+      - "requirements.txt"
+      - ".github/workflows/build-resume-index.yml"
+
+  workflow_dispatch:
+
+permissions:
+  contents: write
+
+jobs:
+  build-index:
+    runs-on: ubuntu-latest
+
+    steps:
+      - name: Checkout repository
+        uses: actions/checkout@v4
+
+      - name: Set up Python
+        uses: actions/setup-python@v5
+        with:
+          python-version: "3.12"
+
+      - name: Install dependencies
+        run: |
+          python -m pip install --upgrade pip
+          pip install -r requirements.txt
+
+      - name: Generate resume search index
+        run: |
+          python scripts/build_resume_index.py
+
+      - name: Commit updated resume index
+        run: |
+          git config user.name "github-actions[bot]"
+          git config user.email "41898282+github-actions[bot]@users.noreply.github.com"
+          git add public/data/resume-index.json
+          git diff --cached --quiet || git commit -m "Update resume search index"
+          git push
