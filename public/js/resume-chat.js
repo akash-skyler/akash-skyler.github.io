@@ -511,20 +511,25 @@
   var form = document.getElementById("q");
 
   if (chips && input) {
-    chips.innerHTML = "";
-
     defaultQuestions.forEach(function (question) {
-      var button = document.createElement("button");
+      var button = Array.from(chips.querySelectorAll("button"))
+        .find(function (item) {
+          return item.textContent.trim() === question;
+        });
 
-      button.type = "button";
-      button.textContent = question;
+      // Create the button only if it is not already in HTML.
+      if (!button) {
+        button = document.createElement("button");
+        button.type = "button";
+        button.textContent = question;
+        chips.appendChild(button);
+      }
 
+      // Clicking a default question immediately retrieves its answer.
       button.onclick = function () {
         input.value = question;
         ask(question);
       };
-
-      chips.appendChild(button);
     });
   }
 

@@ -13,7 +13,8 @@
 html{scroll-behavior:smooth}
 body{background:var(--bg);color:var(--ink);font:300 17px/1.65 Sora,system-ui,sans-serif;overflow-x:hidden;transition:background .5s,color .5s}
 #bg{position:fixed;inset:0;width:100%;height:100%;z-index:0}
-main,footer,nav{position:relative;z-index:2}
+main,footer{position:relative;z-index:2}
+nav{z-index:10}<li><button id="th" aria-label="Toggle light and dark theme">☾</button></li>
 a{color:inherit}:focus-visible{outline:2px solid var(--gold);outline-offset:3px}
 #bar{position:fixed;top:0;left:0;height:3px;width:0;background:linear-gradient(90deg,var(--gold),var(--blue));z-index:9}
 nav{position:fixed;top:0;left:0;right:0;display:flex;justify-content:space-between;align-items:center;gap:12px;padding:14px clamp(16px,4vw,56px);background:var(--card);backdrop-filter:blur(14px);border-bottom:1px solid var(--line)}
@@ -22,7 +23,6 @@ nav{position:fixed;top:0;left:0;right:0;display:flex;justify-content:space-betwe
 nav ul{display:flex;gap:20px;list-style:none;padding:0;font-size:14px;align-items:center}
 nav ul a{text-decoration:none;color:var(--mute);padding:4px 0;border-bottom:2px solid transparent}
 nav ul a:hover,nav ul a.on{color:var(--ink);border-color:var(--gold)}
-#th{cursor:pointer;width:40px;height:40px;border-radius:50%;border:1px solid var(--line);background:transparent;color:var(--ink);font-size:18px}
 section{min-height:92vh;padding:110px clamp(18px,7vw,110px) 50px;display:flex;flex-direction:column;justify-content:center}
 .wrap{max-width:1120px;width:100%;margin:auto}
 h1{font-size:clamp(42px,8.5vw,112px);line-height:1;font-weight:700;letter-spacing:-.035em}
@@ -79,18 +79,25 @@ footer h4{font-size:14px;font-weight:500;margin-bottom:12px}footer li{list-style
 <body>
 <div id="bar"></div><canvas id="bg" aria-hidden="true"></canvas><div id="cur"></div>
 <nav><a class="brand" href="#home"><i>AM</i>Akash Mahendrakar</a>
-<ul><li><a href="#ask">Ask AI</a></li><li><a href="#work">Projects</a></li><li><a href="#exp">Experience</a></li><li><a href="#stack">Stack</a></li><li><button id="th" aria-label="Toggle light and dark theme">☾</button></li><li><a class="btn p" href="#contact" style="padding:8px 18px">Hire me</a></li></ul></nav>
+<ul><li><a href="#ask">Ask AI</a></li><li><a href="#work">Projects</a></li><li><a href="#exp">Experience</a></li><li><a href="#stack">Stack</a></li><li><a class="btn p" href="#contact" style="padding:8px 18px">Hire me</a></li></ul></nav>
 <main>
 <section id="home"><div class="wrap">
 <p class="hi">Hello, I am</p><h1>Akash<br><span>Mahendrakar</span></h1>
 <div class="type" id="type"></div>
 <p class="lead" style="margin-top:22px">I build production AI and backend systems: FastAPI services, Redis job queues, RAG chatbots and MCP integrations for GE Healthcare. Open to relocating to Dubai and the UAE.</p>
-<div class="btns"><a class="btn p" href="#ask">Ask my resume</a><a class="btn" href="public/resume/Akash_Mahendrakar_Resume_ATS.pdf" download>Download resume</a><a class="btn" href="#contact">Contact</a></div>
+<div class="btns"><a class="btn p" href="#ask">Ask my resume</a><a class="btn" href="/public/resume/Akash_Mahendrakar_Resume_ATS.pdf" target="_blank" rel="noopener">Download resume</a><a class="btn" href="#contact">Contact</a></div>
 <div class="cue">move your mouse, click the background<b></b></div></div></section>
 
 <section id="ask"><div class="wrap rv"><h2>Ask my resume</h2>
 <p class="lead">A small retrieval demo running in your browser. Your question is matched against chunks of my resume, the best matches are ranked, and the answer comes from the top one. It is the same retrieve-then-answer idea I use in RAG backends.</p>
-<div class="panel"><div class="chips" id="chips"></div>
+<div class="panel">
+<div class="chips" id="chips">
+<button type="button">What did you build with Redis?</button>
+<button type="button">Do you have RAG experience?</button>
+<button type="button">What is MCP?</button>
+<button type="button">Can you relocate to Dubai?</button>
+<button type="button">How do I contact you?</button>
+</div>
 <form id="q"><input id="qi" placeholder="Ask about FastAPI, Redis, RAG, MCP, AWS, UAE..." aria-label="Question" autocomplete="off"><button class="btn p" type="submit">Retrieve</button></form>
 <div class="src" id="src"></div><div id="ans"></div></div></div></section>
 
@@ -123,14 +130,14 @@ footer h4{font-size:14px;font-weight:500;margin-bottom:12px}footer li{list-style
 <div class="card skill"><h3>Cloud and tools</h3><div class="tags"><span>AWS EC2, S3, VPC</span><span>Docker</span><span>Linux</span><span>Git, GitLab</span><span>Copilot</span><span>Kiro</span><span>Claude</span></div></div></div></div></section>
 
 <section id="contact"><div class="wrap rv"><h2>Let us build something</h2><p class="lead">I am looking for AI Engineer and Python backend roles in Dubai and across the UAE. Send me a message and I will reply quickly.</p>
-<a class="big" href="mailto:akash.mahe21@gmail.com">akash.mahe21@gmail.com</a><a class="big" href="tel:+918867216533">+91 88672 16533</a>
-<div class="btns" style="justify-content:flex-start;margin-top:20px"><a class="btn p" href="https://www.linkedin.com/in/akashmahe" target="_blank" rel="noopener">LinkedIn</a><a class="btn" href="https://github.com/akash-skyler" target="_blank" rel="noopener">GitHub</a><a class="btn" href="public/resume/Akash_Mahendrakar_Resume_ATS.pdf" download>Resume</a></div></div></section>
+<a class="big" href="mailto:akash.mahe21@gmail.com">akash.mahe21@gmail.com</a><a class="big" href="tel:+918867216533">+91 88672 16533</a> 
+<div class="btns" style="justify-content:flex-start;margin-top:20px"><a class="btn" href="/public/resume/Akash_Mahendrakar_Resume_ATS.pdf" target="_blank" rel="noopener">Resume</a><a class="btn p" href="https://www.linkedin.com/in/akashmahe" target="_blank" rel="noopener">LinkedIn</a><a class="btn" href="https://github.com/akash-skyler" target="_blank" rel="noopener">GitHub</a></div></div></section>
 </main>
 <footer><div class="fg">
 <div><a class="brand" href="#home"><i>AM</i>Akash Mahendrakar</a><p>AI Engineer and Python backend developer building FastAPI, Redis, RAG and MCP systems for enterprise teams.</p><span class="ok">Open to roles in Dubai and the UAE</span></div>
 <div><h4>Explore</h4><ul><li><a href="#ask">Ask my resume</a></li><li><a href="#work">Projects</a></li><li><a href="#exp">Experience</a></li><li><a href="#stack">Stack</a></li></ul></div>
 <div><h4>Get in touch</h4><ul><li><a href="mailto:akash.mahe21@gmail.com">akash.mahe21@gmail.com</a></li><li><a href="tel:+918867216533">+91 88672 16533</a></li><li><a href="https://www.linkedin.com/in/akashmahe" target="_blank" rel="noopener">linkedin.com/in/akashmahe</a></li><li><a href="https://github.com/akash-skyler" target="_blank" rel="noopener">github.com/akash-skyler</a></li></ul></div></div>
-<div class="fb"><span>© <span id="yr"></span> Akash Mahendrakar. Based in Bengaluru, India.</span><span>Built with Three.js and vanilla JavaScript · <a href="#home">Back to top</a></span></div></footer>
+<div class="fb"><span>© <span id="yr"></span> Akash Mahendrakar. Based in Bengaluru, India.</span><span>Built with Three.js and vanilla JavaScript · <a href="#home">Back to top ↑</a></span></div></footer>
 
 <script src="https://cdnjs.cloudflare.com/ajax/libs/three.js/r128/three.min.js"></script>
 <script>
@@ -177,8 +184,6 @@ var m=new THREE.PointsMaterial({size:.04,vertexColors:true,transparent:true,dept
 function theme(){var l=document.documentElement.dataset.theme=="light";m.blending=l?THREE.NormalBlending:THREE.AdditiveBlending;m.opacity=l?.8:.9;m.size=(mob?.05:.04)*(l?1.15:1);m.needsUpdate=true;
 for(var i=0;i<N;i++){var c=new THREE.Color().setHSL(.1+.5*(i/N),.8,l?.38:.62);col[i*3]=c.r;col[i*3+1]=c.g;col[i*3+2]=c.b}g.attributes.color.needsUpdate=true}
 theme();
-$("#th").onclick=function(){var l=document.documentElement.dataset.theme=="light";document.documentElement.dataset.theme=l?"dark":"light";this.textContent=l?"☾":"☀";try{localStorage.setItem("th",l?"dark":"light")}catch(e){}theme()};
-try{if(localStorage.getItem("th")=="light"){document.documentElement.dataset.theme="light";$("#th").textContent="☀";theme()}}catch(e){}
 var ids=["home","ask","impact","work","exp","stack","contact"],xs=[0,2.6,-2.6,2.6,-2.6,2.6,0],sh=0;
 var so=new IntersectionObserver(function(e){e.forEach(function(x){if(x.isIntersecting){sh=ids.indexOf(x.target.id);document.querySelectorAll("nav a").forEach(function(a){a.classList.toggle("on",a.getAttribute("href")=="#"+x.target.id)})}})},{rootMargin:"-45% 0px -45% 0px"});
 ids.forEach(function(id){so.observe($("#"+id))});
@@ -192,6 +197,6 @@ pts.position.x=px;pts.rotation.y=t*.1+mx*1+pulse*2;pts.rotation.x=my*.6;pts.scal
 r.render(sc,cam)}
 L()})();
 </script>
-<script src="public/js/resume-chat.js"></script>
+<script src="/public/js/resume-chat.js"></script>
 </body>
 </html>
