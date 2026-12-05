@@ -29,6 +29,9 @@
     dubai:
       "Yes. I am open to relocating to Dubai and across the UAE for the right opportunity. I am particularly interested in Python Backend Developer and AI Engineer roles where I can contribute my experience in Python, FastAPI, Redis and AI-driven backend development.",
 
+    certifications:
+      "I hold the Gemini Certified Student (K12) certification from Google for Education, focused on Generative AI.",
+
     contact:
       "You can reach me directly at akash.mahe21@gmail.com or +91 88672 16533. You can also connect with me on LinkedIn: linkedin.com/in/akashmahe."
   };
@@ -140,6 +143,16 @@
       return {
         key: "dubai",
         text: predefinedAnswers.dubai
+      };
+    }
+
+        // Certification questions
+    if (
+      hasAny(["certification", "certifications", "certificate", "certificates", "credential", "credentials"])
+    ) {
+      return {
+        key: "certifications",
+        text: predefinedAnswers.certifications
       };
     }
 
@@ -413,9 +426,25 @@
       // This preserves the existing relevance bars without
       // allowing resume chunks to overwrite the curated answer.
 
-      loadIndex()
+            loadIndex()
         .then(function () {
-          var results = search(query);
+          var results;
+
+          if (predefined.key === "certifications") {
+            results = chunks
+              .filter(function (chunk) {
+                return chunk.section === "Certifications";
+              })
+              .map(function (chunk, index) {
+                return {
+                  chunk: chunk,
+                  score: 1 / (index + 1)
+                };
+              });
+          } else {
+            results = search(query);
+          }
+
           renderSources(results);
         })
         .catch(function (error) {
@@ -439,7 +468,20 @@
         var asksCertification =
           /\b(certification|certifications|certificate|certificates|credential)\b/.test(normalizedQuery);
 
-        if (asksEducation && !asksCertification) {
+                if (asksEducation && !asksCertification) {
+                  var educationResults = chunks
+                    .filter(function (chunk) {
+                      return chunk.section === "Education";
+                    })
+                    .map(function (chunk, index) {
+                      return {
+                        chunk: chunk,
+                        score: 1 / (index + 1)
+                      };
+                    });
+
+                  renderSources(educationResults);
+
           showAnswer(
             "Education: MCA (pursuing) at KSOU Mysore. BCA with 86.2% from Karnataka University."
           );
