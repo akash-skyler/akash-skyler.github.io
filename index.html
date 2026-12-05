@@ -85,7 +85,7 @@ footer h4{font-size:14px;font-weight:500;margin-bottom:12px}footer li{list-style
 <p class="hi">Hello, I am</p><h1>Akash<br><span>Mahendrakar</span></h1>
 <div class="type" id="type"></div>
 <p class="lead" style="margin-top:22px">I build production AI and backend systems: FastAPI services, Redis job queues, RAG chatbots and MCP integrations for GE Healthcare. Open to relocating to Dubai and the UAE.</p>
-<div class="btns"><a class="btn p" href="#ask">Ask my resume</a><a class="btn" href="Akash_Mahendrakar_Resume_ATS.pdf" download>Download resume</a><a class="btn" href="#contact">Contact</a></div>
+<div class="btns"><a class="btn p" href="#ask">Ask my resume</a><a class="btn" href="public/resume/Akash_Mahendrakar_Resume_ATS.pdf" download>Download resume</a><a class="btn" href="#contact">Contact</a></div>
 <div class="cue">move your mouse, click the background<b></b></div></div></section>
 
 <section id="ask"><div class="wrap rv"><h2>Ask my resume</h2>
@@ -124,7 +124,7 @@ footer h4{font-size:14px;font-weight:500;margin-bottom:12px}footer li{list-style
 
 <section id="contact"><div class="wrap rv"><h2>Let us build something</h2><p class="lead">I am looking for AI Engineer and Python backend roles in Dubai and across the UAE. Send me a message and I will reply quickly.</p>
 <a class="big" href="mailto:akash.mahe21@gmail.com">akash.mahe21@gmail.com</a><a class="big" href="tel:+918867216533">+91 88672 16533</a>
-<div class="btns" style="justify-content:flex-start;margin-top:20px"><a class="btn p" href="https://www.linkedin.com/in/akashmahe" target="_blank" rel="noopener">LinkedIn</a><a class="btn" href="https://github.com/akash-skyler" target="_blank" rel="noopener">GitHub</a><a class="btn" href="Akash_Mahendrakar_Resume_ATS.pdf" download>Resume</a></div></div></section>
+<div class="btns" style="justify-content:flex-start;margin-top:20px"><a class="btn p" href="https://www.linkedin.com/in/akashmahe" target="_blank" rel="noopener">LinkedIn</a><a class="btn" href="https://github.com/akash-skyler" target="_blank" rel="noopener">GitHub</a><a class="btn" href="public/resume/Akash_Mahendrakar_Resume_ATS.pdf" download>Resume</a></div></div></section>
 </main>
 <footer><div class="fg">
 <div><a class="brand" href="#home"><i>AM</i>Akash Mahendrakar</a><p>AI Engineer and Python backend developer building FastAPI, Redis, RAG and MCP systems for enterprise teams.</p><span class="ok">Open to roles in Dubai and the UAE</span></div>
@@ -153,26 +153,8 @@ document.querySelectorAll(".card").forEach(function(c){c.addEventListener("point
 (function(){var cols=document.querySelectorAll("#qv>div"),jobs=[],id=0;function r(){cols.forEach(function(c){c.querySelectorAll(".job").forEach(function(j){j.remove()})});jobs.forEach(function(j){var p=document.createElement("span");p.className="job "+(j.s==3?"f":j.s==2?"x":"");p.textContent=(j.s==3?"failed #":"job #")+j.id;if(cols[j.s==3?1:j.s].children.length<5)cols[j.s==3?1:j.s].appendChild(p)})}
 setInterval(function(){jobs.forEach(function(j){j.a++;if(j.s==1&&j.a>1)j.s=Math.random()<.18?3:2;else if(j.s==0&&jobs.filter(function(k){return k.s==1}).length<2){j.s=1;j.a=0}});jobs=jobs.filter(function(j){return j.a<5||j.s==0});if(jobs.filter(function(j){return j.s==0}).length<2)jobs.push({id:++id,s:0,a:0});r()},900)})();
 // Ask my resume: browser-side retrieval demo
-var K=[["Python backend developer with almost 2 years at TCS building enterprise FastAPI REST APIs and AI-integrated systems for GE Healthcare.","who about summary experience years role tcs ge healthcare background"],
-["Designed and documented 100+ REST endpoints with FastAPI, validated with Postman and Swagger / OpenAPI, cutting API latency by 30%.","fastapi api rest endpoints latency swagger postman openapi backend"],
-["Architected a Redis job queue for millions of records with parallel workers, per-job failure isolation and Scheduled, Processing, Executed tracking.","redis queue jobs parallel scale millions failure cron"],
-["Built a RAG-based Generative AI chatbot backend on FastAPI using prompt engineering for enterprise information retrieval.","rag genai generative chatbot llm prompt ai retrieval"],
-["Implemented Model Context Protocol (MCP) integrations with VS Code and Kiro so AI assistants get structured project context and tool access.","mcp kiro vscode agents tools protocol context"],
-["Uses an AI-assisted workflow with GitHub Copilot, Kiro and Claude, where generated code is reviewed and tested before release.","copilot claude ai-assisted workflow testing review"],
-["Built Pandas ETL and migration pipelines that cut manual processing by 70%, with bulk ingestion into SQL Server using pymssql.","etl pandas sql data pipeline migration postgres database"],
-["At Vodafone: 100+ Python automation scripts (60% less manual effort) and automated workflows running on AWS.","aws vodafone automation cloud scripts docker git gitlab"],
-["Star of the Month Award at TCS, plus direct appreciation from GE Healthcare for automating manual workflows with AI.","award recognition star client achievement"],
-["Based in Bengaluru and open to relocating to Dubai and the UAE for AI Engineer and Python backend roles.","uae dubai relocate relocation hire available location join where"],
-["Reach Akash at akash.mahe21@gmail.com, +91 88672 16533, or LinkedIn: akashmahe.","contact email phone reach linkedin call"],
-["MCA (pursuing) at KSOU Mysore, BCA 86.2% from Karnataka University, Gemini Certified Student (Google, 2026).","education degree mca bca certification study"]];
-["What did you build with Redis?","Do you have RAG experience?","What is MCP?","Can you relocate to Dubai?","How do I contact you?"].forEach(function(t){var b=document.createElement("button");b.type="button";b.textContent=t;b.onclick=function(){$("#qi").value=t;ask(t)};$("#chips").appendChild(b)});
-var tm;function ask(q){pulse=1;var w=q.toLowerCase().replace(/[^a-z0-9 -]/g," ").split(/\s+/).filter(function(x){return x.length>1});
-var sc=K.map(function(k,i){var h=0;w.forEach(function(x){if(k[1].split(" ").indexOf(x)>-1)h+=2;else if(x.length>3&&(k[1].indexOf(x)>-1||k[0].toLowerCase().indexOf(x)>-1))h+=1});return{i:i,s:h}}).sort(function(a,b){return b.s-a.s}).slice(0,3);
-var a=$("#ans"),s=$("#src");clearInterval(tm);s.innerHTML="";a.textContent="";
-if(!sc[0].s){a.textContent="I could not find that on my resume. Try asking about FastAPI, Redis, RAG, MCP, AWS, my education or UAE relocation.";return}
-sc.forEach(function(x,n){if(!x.s)return;var p=Math.min(.98,.4+x.s*.12-n*.03),d=document.createElement("div");d.innerHTML="<span>"+p.toFixed(2)+"</span><s style='width:0'></s>";s.appendChild(d);setTimeout(function(){d.lastChild.style.width=p*100+"%"},50)});
-var t=K[sc[0].i][0],c=0;tm=setInterval(function(){a.textContent=t.slice(0,++c);if(c>=t.length)clearInterval(tm)},16)}
-$("#q").onsubmit=function(e){e.preventDefault();var v=$("#qi").value.trim();if(v)ask(v)};
+ 
+
 // 3D morphing field
 (function(){if(!window.THREE)return;
 var cv=$("#bg"),mob=innerWidth<720,N=mob?2800:6500,r=new THREE.WebGLRenderer({canvas:cv,alpha:true,powerPreference:"high-performance"});
@@ -209,4 +191,7 @@ mx+=(nx-mx)*.05;my+=(ny-my)*.05;px+=((mob?0:xs[sh])-px)*.05;
 pts.position.x=px;pts.rotation.y=t*.1+mx*1+pulse*2;pts.rotation.x=my*.6;pts.scale.setScalar(1+pulse*.35+Math.sin(t*.8)*.02);
 r.render(sc,cam)}
 L()})();
-</script></body></html>
+</script>
+<script src="public/js/resume-chat.js"></script>
+</body>
+</html>
