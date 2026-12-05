@@ -429,6 +429,23 @@
 
     loadIndex()
       .then(function () {
+
+        // Handle education questions before BM25 retrieval.
+        var normalizedQuery = query.toLowerCase();
+
+        var asksEducation =
+          /\b(education|educational|college|degree|qualification|qualifications|academic|studied|study|university|graduation|bachelor|master|mca|bca)\b/.test(normalizedQuery);
+
+        var asksCertification =
+          /\b(certification|certifications|certificate|certificates|credential)\b/.test(normalizedQuery);
+
+        if (asksEducation && !asksCertification) {
+          showAnswer(
+            "Education: MCA (pursuing) at KSOU Mysore. BCA with 86.2% from Karnataka University."
+          );
+          return;
+        }
+
         var results = search(query);
 
         if (!results.length) {
